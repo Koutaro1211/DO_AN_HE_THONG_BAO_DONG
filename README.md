@@ -6,9 +6,9 @@
 ## 2. Cấu trúc thư mục
 
 - **Atmega328p-khoinut:** Code ATmega328P của khối nút nhấn.
-- **Atmega328p-khoibaodong:** Code ATmega328P điều khiển LED và còi báo động.
-- **Esp32s3-khoinut:** Code ESP32-S3 của khối phát tín hiệu.
-- **Esp32s3-khoibaodong:** Code ESP32-S3 của khối tiếp nhận tín hiệu.
+- **Atmega328p-khoibaodong:** Code ATmega328P của khối báo động.
+- **Esp32s3-khoinut:** Code ESP32-S3 của khối nút nhấn.
+- **Esp32s3-khoibaodong:** Code ESP32-S3 của khối báo động.
 
 ## 3. Phần cứng sử dụng
 - ATmega328P
@@ -16,6 +16,7 @@
 - Nút nhấn khẩn cấp
 - LED đỏ
 - Còi báo động
+- ...
 
 ## 4. Công nghệ sử dụng
 - Ngôn ngữ lập trình C
