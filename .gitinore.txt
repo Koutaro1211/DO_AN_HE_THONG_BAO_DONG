@@ -1,0 +1,15 @@
+# ESP-IDF
+**/build/
+**/managed_components/
+**/sdkconfig
+**/sdkconfig.old
+
+# VS Code
+**/.vscode/
+
+# Git repositories con
+**/.git/
+
+# Thông tin bảo mật
+**/blynk_config.h
+**/.env

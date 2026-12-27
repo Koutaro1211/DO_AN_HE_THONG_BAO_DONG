@@ -1,0 +1,55 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Build ELF",
+            "type": "process",
+            "command": "avr-gcc",
+            "args": [
+                "-mmcu=atmega328p",
+                "-DF_CPU=16000000UL",
+                "-Os",
+                "-Wall",
+                "-o",
+                "${workspaceFolder}/main.elf",
+                "${workspaceFolder}/main.c"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Create HEX",
+            "type": "process",
+            "command": "avr-objcopy",
+            "args": [
+                "-O",
+                "ihex",
+                "-R",
+                ".eeprom",
+                "${workspaceFolder}/main.elf",
+                "${workspaceFolder}/main.hex"
+            ],
+            "dependsOn": "1. Build ELF",
+            "problemMatcher": []
+        },
+        {
+            "label": "3. Upload Arduino Uno",
+            "type": "process",
+            "command": "avrdude",
+            "args": [
+                "-p",
+                "m328p",
+                "-c",
+                "arduino",
+                "-P",
+                "COM4",
+                "-b",
+                "115200",
+                "-U",
+                "flash:w:${workspaceFolder}/main.hex:i"
+            ],
+            "dependsOn": "2. Create HEX",
+            "problemMatcher": []
+        }
+    ]
+}
